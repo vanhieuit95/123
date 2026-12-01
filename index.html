@@ -6,11 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Đăng nhập hệ thống</title>
 <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
  
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -23,7 +19,7 @@
     }
  
     .card {
-      background: #ffffff;
+      background: #fff;
       border: 1px solid #e0dfd8;
       border-radius: 12px;
       padding: 2rem;
@@ -32,18 +28,8 @@
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
     }
  
-    .title {
-      font-size: 20px;
-      font-weight: 600;
-      color: #1a1a1a;
-      margin-bottom: 4px;
-    }
- 
-    .subtitle {
-      font-size: 13px;
-      color: #888;
-      margin-bottom: 1.5rem;
-    }
+    .title { font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+    .subtitle { font-size: 13px; color: #888; margin-bottom: 1.5rem; }
  
     .btn-load {
       width: 100%;
@@ -58,17 +44,10 @@
       margin-bottom: 12px;
       transition: background .15s;
     }
+    .btn-load:hover { background: #eaeae6; }
+    .btn-load:disabled { opacity: .6; cursor: not-allowed; }
  
-    .btn-load:hover {
-      background: #eaeae6;
-    }
- 
-    .btn-load:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
- 
-    .captcha-wrap {
+    .screen-wrap {
       background: #f9f9f7;
       border: 1px dashed #d0d0c8;
       border-radius: 8px;
@@ -79,21 +58,10 @@
       overflow: hidden;
       margin-bottom: 1.25rem;
     }
+    .screen-wrap img { max-width: 100%; display: block; }
+    .placeholder { font-size: 13px; color: #aaa; }
  
-    .captcha-wrap img {
-      max-width: 100%;
-      display: block;
-    }
- 
-    .placeholder {
-      font-size: 13px;
-      color: #aaa;
-    }
- 
-    .field {
-      margin-bottom: 12px;
-    }
- 
+    .field { margin-bottom: 12px; }
     .field label {
       display: block;
       font-size: 12px;
@@ -103,7 +71,6 @@
       text-transform: uppercase;
       letter-spacing: .4px;
     }
- 
     .field input {
       width: 100%;
       padding: 9px 12px;
@@ -115,27 +82,15 @@
       outline: none;
       transition: border-color .15s, box-shadow .15s;
     }
- 
     .field input:focus {
       border-color: #aaa;
       background: #fff;
       box-shadow: 0 0 0 3px rgba(0, 0, 0, .06);
     }
  
-    .divider {
-      border: none;
-      border-top: 1px solid #eee;
-      margin: 1rem 0;
-    }
+    .divider { border: none; border-top: 1px solid #eee; margin: 1rem 0; }
  
-    .loading {
-      display: none;
-      font-size: 13px;
-      color: #888;
-      text-align: center;
-      padding: 8px 0;
-    }
- 
+    .loading { display: none; font-size: 13px; color: #888; text-align: center; padding: 8px 0; }
     .spinner {
       display: inline-block;
       width: 13px;
@@ -147,12 +102,7 @@
       vertical-align: middle;
       margin-right: 6px;
     }
- 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
  
     .btn-submit {
       width: 100%;
@@ -167,32 +117,26 @@
       transition: background .15s, transform .1s;
       margin-top: 4px;
     }
- 
-    .btn-submit:hover {
-      background: #444;
-    }
- 
-    .btn-submit:active {
-      transform: scale(.98);
-    }
+    .btn-submit:hover { background: #444; }
+    .btn-submit:active { transform: scale(.98); }
 </style>
 </head>
  
 <body>
 <div class="card">
 <p class="title">Đăng nhập hệ thống</p>
-<p class="subtitle">Nhấn "Tải captcha" để bắt đầu</p>
+<p class="subtitle">Nhấn "Tải màn hình đăng nhập" để bắt đầu</p>
  
-    <button class="btn-load" onclick="login()" id="loadBtn">Tải captcha</button>
+    <button class="btn-load" onclick="login()" id="loadBtn">Tải màn hình đăng nhập</button>
  
-    <div class="captcha-wrap">
-<span class="placeholder" id="captchaPlaceholder">Chưa có captcha</span>
-<img id="captchaImg" style="display:none">
+    <div class="screen-wrap">
+<span class="placeholder" id="screenPlaceholder">Chưa có màn hình</span>
+<img id="screenImg" style="display:none" alt="screenshot">
 </div>
  
     <div class="field">
 <label>Tên đăng nhập</label>
-<input id="username" placeholder="Nhập username" autocomplete="off">
+<input id="username" placeholder="Nhập username" autocomplete="on">
 </div>
 <div class="field">
 <label>Mật khẩu</label>
@@ -207,11 +151,12 @@
  
     <button class="btn-submit" onclick="submitLogin()">Đăng nhập</button>
 <button class="btn-load" onclick="repeatLogin()" id="repeatBtn" style="margin-top:8px;">
-      Submit lại form thứ 3/5
+      Gửi lại
 </button>
 </div>
  
   <script>
+    // Đổi BASE_URL cho khớp URL ngrok hiện tại (bản free đổi URL mỗi lần chạy lại)
     const BASE_URL = "https://yarn-washroom-tiling.ngrok-free.dev";
     const HEADERS = {
       "Content-Type": "application/json",
@@ -222,70 +167,41 @@
       document.getElementById("loading").style.display = on ? "block" : "none";
     }
  
-    async function login() {
-      const btn = document.getElementById("loadBtn");
-      btn.textContent = "Đang tải...";
-      btn.disabled = true;
+    function showImage(data) {
+      if (data.error) {
+        alert("Lỗi server: " + data.error);
+        return;
+      }
+      const img = document.getElementById("screenImg");
+      img.src = data.image;
+      img.style.display = "block";
+      document.getElementById("screenPlaceholder").style.display = "none";
+    }
+ 
+    async function callApi(path, method = "GET", body = null) {
+      setLoading(true);
       try {
-        const res = await fetch(`${BASE_URL}/start-login`, { headers: HEADERS });
-        const data = await res.json();
-        const img = document.getElementById("captchaImg");
-        img.src = data.image;
-        img.style.display = "block";
-        document.getElementById("captchaPlaceholder").style.display = "none";
-        btn.textContent = "Tải lại captcha";
+        const res = await fetch(`${BASE_URL}${path}`, {
+          method,
+          headers: HEADERS,
+          body: body ? JSON.stringify(body) : undefined
+        });
+        showImage(await res.json());
       } catch (e) {
-        btn.textContent = "Lỗi — thử lại";
-      } finally {
-        btn.disabled = false;
-      }
-    }
- 
-    async function submitLogin() {
-      setLoading(true);
-      try {
-        const res = await fetch(`${BASE_URL}/submit-login`, {
-          method: "POST",
-          headers: HEADERS,
-          body: JSON.stringify({
-            username: document.getElementById("username").value,
-            password: document.getElementById("password").value
-          })
-        });
-        const data = await res.json();
-        const img = document.getElementById("captchaImg");
-        img.src = data.image;
-        img.style.display = "block";
-        document.getElementById("captchaPlaceholder").style.display = "none";
+        alert("Không kết nối được server (kiểm tra Flask còn chạy, ngrok đúng URL và port 5000): " + e.message);
       } finally {
         setLoading(false);
       }
     }
  
-    async function repeatLogin() {
-      setLoading(true);
-      try {
-        const res = await fetch(`${BASE_URL}/repeat-login`, {
-          method: "POST",
-          headers: HEADERS,
-          body: JSON.stringify({
-            username: document.getElementById("username").value,
-            password: document.getElementById("password").value
-          })
-        });
-        const data = await res.json();
-        if (data.error) {
-          alert("Lỗi: " + data.error);
-          return;
-        }
-        const img = document.getElementById("captchaImg");
-        img.src = data.image;
-        img.style.display = "block";
-        document.getElementById("captchaPlaceholder").style.display = "none";
-      } finally {
-        setLoading(false);
-      }
-    }
+    const creds = () => ({
+      username: document.getElementById("username").value,
+      password: document.getElementById("password").value
+    });
+ 
+    function login() { callApi("/start-login"); }
+    function submitLogin() { callApi("/submit-login", "POST", creds()); }
+    function repeatLogin() { callApi("/repeat-login", "POST", creds()); }
 </script>
 </body>
  
