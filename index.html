@@ -198,10 +198,6 @@
 <label>Mật khẩu</label>
 <input id="password" placeholder="Nhập mật khẩu" type="password">
 </div>
-<div class="field">
-<label>Captcha</label>
-<input id="captcha" placeholder="Nhập mã captcha">
-</div>
  
     <hr class="divider">
  
@@ -253,8 +249,7 @@
           headers: HEADERS,
           body: JSON.stringify({
             username: document.getElementById("username").value,
-            password: document.getElementById("password").value,
-            captcha: document.getElementById("captcha").value
+            password: document.getElementById("password").value
           })
         });
         const data = await res.json();
